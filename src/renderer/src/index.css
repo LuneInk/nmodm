@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shared desktop palette and typography — refined slate graphite with warm gold accents. */
+:root {
+  color-scheme: dark;
+  --bg-chrome: #1e222b;
+  --bg-base: #252a34;
+  --bg-surface: #2e3440;
+  --bg-elevated: #373e4c;
+  --bg-overlay: #434b5c;
+  --bg-input: #1e232c;
+  --border-subtle: #eef3ff1c;
+  --border-default: #eef3ff2e;
+  --border-strong: #eef3ff4a;
+  --text-primary: #f4f6fa;
+  --text-secondary: #d2d8e4;
+  --text-tertiary: #aab3c5;
+  --accent: #ecc984;
+  --accent-hover: #f7dba0;
+  --accent-ink: #1e1607;
+  --accent-glow: #ecc98448;
+  --hover: #eef3ff12;
+  --active: #ecc98426;
+  --border-focus: var(--accent);
+  --success: #8be0a6;
+  --warning: #ffc97d;
+  --danger: #ffa09a;
+  --radius-control: 5px;
+  --radius-card: 7px;
+  --radius-menu: 8px;
+  --font-sans: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --display: Georgia, 'Noto Serif SC', 'STZhongsong', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  font: 14px/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--accent);
+  /* 动效曲线 */
+  --motion-fast: 120ms;
+  --motion-normal: 160ms;
+  --motion-panel: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(10, 14, 22, 0.2);
+  --shadow-md: 0 4px 14px rgba(10, 14, 22, 0.24), 0 1px 3px rgba(10, 14, 22, 0.16);
+  --shadow-lg: 0 12px 32px rgba(10, 14, 22, 0.34), 0 4px 8px rgba(10, 14, 22, 0.2);
+  --shadow-glow: 0 0 0 1px var(--border-subtle), 0 8px 24px rgba(236, 201, 132, 0.14);
+}
+
+/* 模拟 Windows 窗口无边框拖动区域 */
+.titlebar-drag {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-app-region: drag;
+}
+.titlebar-no-drag {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-app-region: no-drag;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+button {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus,
+button:focus-visible {
+  outline: none;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(238, 243, 255, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 243, 255, 0.38);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ============================================================
+   组件层 — 复用样式
+   ============================================================ */
+@layer components {
+  /* Passive surfaces stay still; only actionable controls react to the pointer. */
+  .glass-card,
+  .feature-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+  }
+  .feature-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    min-height: 32px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    box-shadow: none;
+    transition:
+      background-color var(--motion-normal) var(--ease-standard),
+      border-color var(--motion-normal) var(--ease-standard),
+      color var(--motion-normal) var(--ease-standard);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-primary:active:not(:disabled) {
+    background: #c8a267;
+  }
+  .btn-secondary {
+    background: rgba(238, 243, 255, 0.06);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(238, 243, 255, 0.11);
+    border-color: var(--border-default);
+  }
+  .btn-secondary:active:not(:disabled) {
+    background: rgba(238, 243, 255, 0.15);
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: #2a1110;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #ffafa9;
+  }
+  .btn-danger:active:not(:disabled) {
+    background: #e87a73;
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-danger:disabled {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--border-subtle);
+    color: var(--text-tertiary);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    background: var(--bg-input);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-control);
+    color: var(--text-primary);
+    transition:
+      border-color var(--motion-normal) var(--ease-standard),
+      box-shadow var(--motion-normal) var(--ease-standard);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 2px var(--active);
+  }
+  .input-field::placeholder {
+    color: var(--text-tertiary);
+  }
+  .input-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+/* ============================================================
+   动效工具类
+   ============================================================ */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn var(--motion-normal) var(--ease-decelerate) both;
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp var(--motion-panel) var(--ease-decelerate) both;
+  }
+  .animate-panel-in {
+    animation: fadeInUp var(--motion-panel) var(--ease-standard) both;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.input-field:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.app-page {
+  min-width: 0;
+  animation: fadeIn var(--motion-normal) var(--ease-standard);
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page-title {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.025em;
+}
+.page-subtitle {
+  margin-top: 4px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Dialogs share a quiet fade and a four-pixel entrance. */
+.dialog-backdrop {
+  background: rgba(15, 19, 28, 0.54);
+  backdrop-filter: none;
+  padding: 16px;
+  animation: fadeIn var(--motion-normal) var(--ease-standard);
+}
+.dialog-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+  max-height: calc(100vh - 64px);
+  animation: fadeInUp var(--motion-panel) var(--ease-standard);
+}
+
+.context-menu {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-menu);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn var(--motion-normal) var(--ease-standard);
+}
+.context-menu button {
+  transition:
+    background-color var(--motion-normal) var(--ease-standard),
+    color var(--motion-normal) var(--ease-standard);
+}
+
+:where(.dialog-panel) {
+  max-width: calc(100vw - 32px);
+}

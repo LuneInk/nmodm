@@ -1,0 +1,47 @@
+.engine-selector {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 6px;
+}
+.engine-selector .ui-option-line {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.engine-selector .ui-select {
+  width: auto;
+  max-width: 100%;
+}
+.engine-caption {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.engine-caption strong {
+  font-weight: 500;
+}
+.engine-selector small {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.engine-link {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  align-items: center;
+  color: var(--text-secondary);
+}
+.engine-link bdi {
+  direction: rtl;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.engine-selector .ui-notice {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

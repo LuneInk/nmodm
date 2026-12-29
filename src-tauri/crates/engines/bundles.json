@@ -1,0 +1,25 @@
+{
+  "me3": {
+    "version": "0.14.0",
+    "url": "https://github.com/garyttierney/me3/releases/download/v0.14.0/me3-windows-amd64.zip",
+    "sha256": "9b8f07c83a6afb97c1e5d6c31cd61090eec284b35c37ec98f3d61a7bcc632b52",
+    "files": {
+      "bin/me3.exe": "47c9bbe830516748ac36218b58be0ea57821cb6c0a5c2740b3b72164fbdb3c71",
+      "bin/me3-launcher.exe": "b939b57a57b4c61a46341b89e05f84c809784374420f17f953942b80ff4be1bb",
+      "bin/me3_mod_host.dll": "c54b9401ead5fced52981ed7c0a7001d7934a99a4c45e1b84cc9b2cfa98d9041",
+      "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  "yafsml": {
+    "version": "0.11.0",
+    "url": "https://github.com/soarqin/YAFSML/releases/download/v0.11.0/YAFSML-0.11.0.zip",
+    "sha256": "50238eda68eb6034a56da10f9b45c74aa2b0fff4b633d606fa29618ed5811aa2",
+    "files": {
+      "YAFSML.exe": "a7f1447c8db43905c3eaf8653f5306dbb68a7418aff0606335f7f0d6de7b5437",
+      "YAFSML.dll": "1a3ea05b0d3122bca170ae80f8fcec10659539939bc85b89bee4a65dfb7debe4",
+      "LICENSE": "f7c64c6792b5acab01ad9b37d68ac7b2c8684b71b8ea542e50a960a76f756e95",
+      "THIRD_PARTY_NOTICES.md": "347487122fb9c82dae776daa92a0ae3563393ad67d5a76bf0d49438665fda711"
+    }
+  }
+}

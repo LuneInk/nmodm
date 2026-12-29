@@ -1,0 +1,8 @@
+# Keep the embedded Windows resources and the files copied into the
+# portable ZIP and trial kit byte-identical across Git configurations.
+/src-tauri/** text=auto eol=lf
+/docs/NATIVE-*.txt text eol=lf
+# The upstream license text is copied verbatim, including trailing spaces.
+/docs/NATIVE-LICENSES.txt whitespace=-blank-at-eol
+/docs/BETA-TESTING.md text eol=lf
+/src/renderer/index.html text eol=crlf

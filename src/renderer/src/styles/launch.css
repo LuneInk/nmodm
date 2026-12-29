@@ -1,0 +1,173 @@
+.check-count {
+  color: var(--warning);
+}
+.desk-ok {
+  color: var(--success);
+}
+
+.launch-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.launch-alert-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Game paths and launch settings open on demand from the Mod workspace. */
+.launch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.launch-card {
+  padding: 16px 18px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+}
+.launch-card .ui-panel-bar {
+  padding: 0 0 10px;
+  margin-bottom: 4px;
+  border-bottom-color: var(--border-subtle);
+}
+.launch-card .ui-panel-title {
+  font: 600 15.5px/1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.launch-card .ui-button.ghost.small {
+  color: var(--text-secondary);
+}
+.launch-card .ui-button.ghost.small:hover {
+  color: var(--accent);
+}
+.path-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.path-line:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.path-line > svg,
+.launch-flags .ui-option-line > span > svg,
+.engine-glyph {
+  width: 17px;
+  height: auto;
+  stroke-width: 1.6;
+  color: var(--text-secondary);
+}
+.path-line > svg {
+  margin-inline: 2px 8px;
+}
+.path-line strong,
+.launch-flags .ui-option-line {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.path-line p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Keep the drive and filename visible. */
+.path-line .path-tail {
+  display: inline-block;
+  vertical-align: bottom;
+  max-width: calc(100% - 2.1em);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.launch-flags .ui-option-line {
+  min-height: 40px;
+  padding-inline: 2px;
+}
+.launch-flags > .ui-option-line {
+  border-top: 1px solid var(--border-subtle);
+}
+.launch-flags .ui-option-line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.launch-flags .ui-select {
+  height: 31px;
+  min-width: clamp(132px, 13vw, 188px);
+}
+.launch-flags .engine-selector {
+  padding-block: 2px 4px;
+  gap: 4px;
+}
+.engine-selector .engine-glyph {
+  margin-right: 4px;
+}
+.engine-selector .engine-caption {
+  flex: 1;
+}
+.engine-selector .engine-caption small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.launch-flags .engine-link {
+  padding-left: 31px;
+}
+.engine-link .ui-button:first-child {
+  margin-left: -10px;
+}
+.launch-flags > .ui-muted {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .launch-grid {
+    gap: 10px;
+  }
+  .launch-card {
+    padding: 12px 14px 10px;
+  }
+  .launch-flags .ui-select {
+    min-width: 118px;
+  }
+}
+@media (max-width: 760px) {
+  .launch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 620px) {
+  .launch-card {
+    padding: 12px 14px 10px;
+  }
+  .path-line {
+    min-height: 46px;
+    padding-block: 6px;
+  }
+  .launch-flags .ui-option-line {
+    min-height: 36px;
+  }
+}
+
+.launch-preferences {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+.launch-preferences .ui-field { margin-bottom: 8px; }
+.launch-preferences .ui-row { min-width: 0; gap: 4px; }
+.launch-preferences .ui-input { flex: 1; min-width: 0; }
+.launch-preferences .ui-option-line { min-height: 34px; }
+.launch-preferences > .ui-muted { margin-top: 6px; font-size: 12px; line-height: 1.5; }

@@ -1,0 +1,10 @@
+{
+  "identifier": "main-desktop",
+  "description": "The main window can drag its own title bar. The Rust host mediates file access and notifications.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-start-dragging"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "harness": "original ConfigManager and AST-extracted original UI method; real temporary fs",
+  "results": {
+    "CFG-01-read-python-path": true,
+    "CFG-02-empty-config": null,
+    "CFG-03-save-missing-path": false,
+    "CFG-04-save-wrong-exe": false,
+    "CFG-05-save-directory": false,
+    "CFG-06-written-text": true,
+    "CFG-07-ui-trimmed-input": true,
+    "CFG-08-complete-python-onlinefix": true,
+    "CFG-08-missing-dlllist-onlinefix": false,
+    "CFG-09-dll-replace": {
+      "content": "replacement",
+      "backupContent": "original"
+    }
+  }
+}

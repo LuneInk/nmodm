@@ -1,0 +1,51 @@
+{
+  "app_name": "Nmodm",
+  "app_subtitle": "游戏管理工具",
+  "version": "v3.1.1",
+  "nav_welcome": "首页",
+  "nav_quicklaunch": "快速预设",
+  "nav_config": "游戏配置",
+  "nav_me3": "共享工具",
+  "nav_mods": "Mod 管理",
+  "nav_profiles": "配置方案管理",
+  "nav_lan": "联机配置",
+  "nav_vlan": "局域网联机",
+  "nav_misc": "存档与战绩",
+  "game_status": "游戏已配置",
+  "no_game": "游戏路径未配置",
+  "cleaning": "正在清理进程...",
+  "menu": {
+    "welcome": "🏠 首页",
+    "home": "🚀 快速启动",
+    "config": "⚙️ 基础配置",
+    "me3": "📥 工具下载",
+    "mods": "🔧 Mod配置",
+    "lan_gaming": "🌐 局域网配置",
+    "virtual_lan": "🌍 虚拟局域网",
+    "misc": "📦 杂项"
+  },
+  "menu_text": {
+    "welcome": "首页",
+    "home": "快速启动",
+    "config": "基础配置",
+    "me3": "工具下载",
+    "mods": "Mod配置",
+    "lan_gaming": "局域网配置",
+    "virtual_lan": "虚拟局域网",
+    "misc": "杂项"
+  },
+  "language_switcher": {
+    "title": "语言",
+    "tooltip": "切换界面语言"
+  },
+  "group_play": "游戏与模组",
+  "group_network": "联机",
+  "group_manage": "管理与工具",
+  "navigation": "主导航",
+  "collapse": "收起导航",
+  "expand": "展开导航",
+  "group_game_tools": "黑夜君临专属",
+  "group_shared": "通用",
+  "esl_hint": "配置无缝联机与玩家信息",
+  "onlinefix_hint": "检查、应用或修复游戏目录中的 OnlineFix 文件"
+}

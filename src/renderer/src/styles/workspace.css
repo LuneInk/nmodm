@@ -1,0 +1,837 @@
+/* One foreground tool at a time. Keep the list mounted at its actual size so
+ * returning from a tool doesn't reset either pane or reflow the scroll anchor. */
+.desk-main .mod-workspace {
+  padding-top: 0;
+  padding-bottom: 0;
+  max-width: none;
+  container: mod-work / inline-size;
+}
+.mod-workspace[inert] {
+  visibility: hidden;
+}
+.tool-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-base);
+  z-index: 3;
+  isolation: isolate;
+  animation: tool-in var(--motion-panel) var(--ease-standard);
+}
+@keyframes tool-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.desk-main .tool-layer > .app-page {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  animation: none;
+}
+.tool-return,
+.tool-back,
+.tool-close {
+  display: flex;
+  align-items: center;
+}
+.tool-return {
+  flex: none;
+  gap: 12px;
+  height: 38px;
+  padding-inline: var(--page-x);
+  font-size: 13px;
+  color: var(--text-tertiary);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.tool-back,
+.tool-close {
+  gap: 8px;
+  border-radius: var(--radius-control);
+  height: 28px;
+  padding: 0 7px;
+  color: var(--text-secondary);
+}
+.tool-back {
+  margin-left: -7px;
+}
+.tool-back:hover,
+.tool-close:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+.tool-return kbd {
+  margin-left: auto;
+  font: 12px var(--font-sans);
+}
+.tool-context {
+  border-left: 1px solid var(--border-default);
+  padding-left: 12px;
+}
+.tool-close {
+  margin-right: -7px;
+}
+.workspace-head,
+.work-title,
+.workspace-actions,
+.install-split,
+.desk-profile-picker,
+.workspace-sources,
+.mode-switch {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.workspace-head {
+  flex: none;
+  gap: clamp(10px, 1.15vw, 18px);
+  padding-block: clamp(10px, 1.68vh, 17px);
+}
+.work-title {
+  gap: 12px;
+  flex: 0 1 auto;
+  max-width: 42%;
+}
+.work-title .desk-game-mark {
+  width: clamp(68px, 6.6vw, 104px);
+  height: auto;
+  aspect-ratio: 460/215;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.work-title .desk-game-mark:has(.cover-thumbnail):not(:has(img[data-loaded])) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.work-title .desk-game-mark svg {
+  width: 21px;
+  height: 21px;
+}
+.work-title h1 {
+  font: 600 clamp(17px, 1.65vw, 24px) / 1.35 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+.desk-profile-picker {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  justify-content: space-between;
+  padding: 0 11px;
+  height: 35px;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  min-width: 98px;
+  max-width: min(21vw, 340px);
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast);
+}
+.desk-profile-picker > svg:first-child {
+  color: var(--accent);
+}
+.desk-profile-picker span {
+  flex: 1;
+  text-align: left;
+}
+.desk-profile-picker:is(:hover, [data-state='open']):enabled {
+  border-color: var(--accent);
+  background: var(--bg-overlay);
+}
+.profile-popup.ui-popup {
+  display: flex;
+  flex-direction: column;
+  width: clamp(250px, 24vw, 360px);
+  max-height: min(66vh, var(--radix-dropdown-menu-content-available-height));
+  overflow: hidden;
+}
+.profile-choices.ui-scroll {
+  flex: auto;
+}
+.profile-popup .ui-option small {
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.profile-popup .ui-muted {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.profile-popup .plan-edit {
+  flex: none;
+  color: var(--accent);
+}
+.preview-mods.ui-scroll {
+  max-height: 30vh;
+  flex: auto;
+}
+.preview-mods .ui-row {
+  padding-block: 5px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.preview-mods small {
+  min-width: 36px;
+  color: var(--text-tertiary);
+}
+.workspace-actions {
+  margin-left: auto;
+  gap: 5px;
+  flex: none;
+}
+.install-split {
+  margin-left: 5px;
+  gap: 0;
+}
+.install-split .ui-button {
+  height: 35px;
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  background: var(--bg-surface);
+}
+.install-split .install-now {
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+  font-weight: 600;
+  gap: 6px;
+}
+.install-split .ui-button.icon-only {
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  border-left: none;
+  width: 29px;
+  min-width: 29px;
+}
+.install-split .ui-button:hover:enabled,
+.install-split .ui-button[data-state='open'] {
+  background: var(--active);
+  color: var(--accent-hover);
+}
+.workspace-sources {
+  flex: none;
+  gap: 14px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-default);
+}
+.workspace-sources .ui-tabs {
+  flex: 1;
+  width: auto;
+  gap: 14px;
+  min-width: 0;
+  border: none;
+}
+.workspace-sources .ui-tabs button {
+  font-size: 14px;
+  min-height: 38px;
+  padding: 0 10px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.workspace-sources .ui-tabs button:first-child {
+  padding-left: 3px;
+}
+.workspace-sources .source-queue {
+  flex: none;
+  font-size: 13px;
+  gap: 7px;
+}
+.workspace-sources .nav-count {
+  background: var(--active);
+  color: var(--accent);
+}
+.mods-page .workspace-feedback:empty,
+.inventory-split[hidden],
+.mods-page > .resource-browser[hidden] {
+  display: none;
+}
+.workspace-feedback.ui-scroll,
+.mods-page .launch-alerts.ui-scroll {
+  flex: 0 1 auto;
+  max-height: 25%;
+  min-height: 36px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+.mods-page > .launch-guide,
+.mods-page > .launch-alerts {
+  order: 1;
+  flex: none;
+  margin: 8px 0 0;
+}
+.mods-page > .launch-dock {
+  order: 3;
+}
+.mods-page > .inventory-split,
+.mods-page > .resource-browser {
+  order: 2;
+  min-height: 0;
+  flex: 1;
+}
+.mods-page > .resource-browser {
+  padding-top: 10px;
+}
+.mods-page .ui-notice {
+  margin-bottom: 0;
+}
+.mods-page .launch-alerts .ui-notice,
+.workspace-feedback .ui-notice {
+  padding: 5px 10px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.workspace-feedback .ui-notice + .ui-notice {
+  margin-top: 6px;
+}
+.mods-page .launch-alerts .ui-notice {
+  border-color: color-mix(in srgb, var(--warning) 24%, transparent);
+}
+
+/* Keep folder order and each engine's load order visually distinct. */
+.inventory-split .manager-toolbar {
+  gap: 8px;
+  padding-block: 12px 9px;
+}
+.mode-switch {
+  flex: none;
+  gap: 1px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  padding: 2px;
+}
+.mode-switch .ui-button.icon-only {
+  height: 28px;
+  min-height: 28px;
+  width: 30px;
+  border: 0;
+}
+.mode-switch [aria-pressed='true'] {
+  background: var(--active);
+}
+.inventory-split .manager-toolbar .mod-view {
+  margin-left: 0;
+}
+.inventory-list .ui-empty {
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-card);
+  background: linear-gradient(155deg, var(--bg-surface), transparent 80%);
+  min-height: min(210px, 100%);
+  padding: 15px;
+}
+.inventory-list .ui-empty .ui-actions {
+  flex-wrap: wrap;
+}
+.inventory-list .ui-empty p {
+  max-width: 570px;
+}
+.mod-rank-hint {
+  margin-bottom: 4px;
+  line-height: 1.45;
+}
+.mod-directory {
+  position: relative;
+}
+.mod-directory::before {
+  content: '';
+  position: absolute;
+  top: 39px;
+  bottom: 18px;
+  left: 13px;
+  width: 1px;
+  background: var(--border-default);
+}
+.mod-directory > .mod-entry {
+  margin-left: 24px;
+}
+.mod-directory > .mod-entry::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 1px;
+  left: -11px;
+  background: var(--border-default);
+}
+.mod-directory > .mod-group {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+}
+.mod-directory > .mod-group button:first-child {
+  gap: 7px;
+}
+.inventory-list[data-tree='true'] .entry-order {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-list[data-tree='true'] .entry-order::before {
+  content: 'P';
+  margin-right: 1px;
+  font-size: 0.8em;
+}
+.inventory-list[data-tree='true'] .mod-entry[data-type='natives'] .entry-order::before {
+  content: 'D';
+}
+.mod-entry[data-type='natives'] .entry-main > svg:first-child {
+  color: #9dbdeb;
+}
+.mod-entry[data-type='packages'] .entry-main > svg:first-child {
+  color: var(--accent);
+}
+.mod-entry[data-active='false'] .entry-main > svg:first-child {
+  opacity: 0.72;
+}
+.mod-entry[data-selected='true'] {
+  background: linear-gradient(90deg, var(--active), var(--hover));
+}
+.inventory-inspector .root-tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 7px;
+}
+.root-tools .source-detail {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--accent);
+}
+.installation-actions .root-tools .ui-button.icon-only {
+  padding: 0;
+  width: 30px;
+}
+.installation-actions .ui-actions {
+  row-gap: 5px;
+}
+
+/* Persistent launch controls, driven by the active plan and preflight. */
+.launch-dock,
+.dock-stats,
+.dock-controls,
+.dock-stats button,
+.dock-pack,
+.dock-engine,
+.dash-pack-note {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.launch-dock {
+  flex: none;
+  min-height: 58px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-default);
+  padding-block: 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.dock-stats {
+  flex: none;
+  gap: 4px;
+}
+.dock-stats button,
+.dock-pack {
+  gap: 6px;
+  white-space: nowrap;
+  min-height: 31px;
+  padding-inline: 7px;
+  border-radius: var(--radius-control);
+}
+.dock-stats button:not(:disabled):hover,
+.dock-pack:hover:enabled {
+  background: var(--hover);
+  color: var(--accent);
+}
+.dock-stats button:first-child {
+  margin-left: -5px;
+}
+.dock-stats button > * {
+  flex: none;
+}
+.dock-stats button b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.dock-stats button small {
+  margin-left: -5px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.dock-stats .save-state {
+  margin-left: 7px;
+  gap: 6px;
+  color: var(--success);
+  font-size: 12px;
+}
+.dock-stats .save-state:disabled {
+  opacity: 1;
+}
+.dock-stats .save-state[data-pending='true'] {
+  color: var(--warning);
+}
+.hero-status {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+}
+.hero-status:is([data-state='error'], [data-state='blocked']) {
+  color: var(--danger);
+}
+.hero-status:is([data-state='missing'], [data-state='unverified']) {
+  color: var(--warning);
+}
+.hero-status[data-state='running'] {
+  color: var(--success);
+}
+.dock-controls {
+  gap: 7px;
+  flex: none;
+}
+.dock-controls .ui-select.dock-engine {
+  gap: 7px;
+  width: auto;
+  max-width: 190px;
+  font-size: 13px;
+}
+.dock-controls .dock-engine > svg:first-child {
+  color: var(--accent);
+}
+.dock-pack[data-linked='true'],
+.dash-pack-note {
+  color: var(--warning);
+}
+.dash-pack-note {
+  gap: 8px;
+}
+.dock-controls .dock-check {
+  font-size: 13px;
+  gap: 6px;
+}
+.dock-controls .hero-launch {
+  min-height: 38px;
+  min-width: clamp(122px, 11vw, 168px);
+  padding-inline: 16px;
+  margin-left: 4px;
+  font-size: 14px;
+  justify-content: center;
+  box-shadow: 0 2px 12px #ddbd7520;
+}
+.hero-launch[data-state='running'],
+.hero-launch[data-state='preparing'] {
+  background: var(--bg-overlay);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+.game-setup .ui-panel.launch-card {
+  min-width: 0;
+}
+@container mod-work (max-width: 1140px) {
+  .dock-stats .save-state span {
+    display: none;
+  }
+  .work-title {
+    max-width: 33%;
+  }
+  .workspace-head {
+    gap: 10px;
+  }
+  .workspace-actions {
+    gap: 3px;
+  }
+  .mode-switch .ui-button.icon-only {
+    width: 29px;
+  }
+  .dock-controls .ui-button,
+  .dock-controls .ui-select.dock-engine {
+    font-size: 13px;
+  }
+  .dock-controls {
+    gap: 4px;
+  }
+}
+@container mod-work (max-width: 980px) {
+  .work-title .desk-game-mark {
+    width: 57px;
+  }
+  .work-title {
+    gap: 8px;
+    flex-shrink: 2;
+  }
+  .workspace-actions .workspace-setup span {
+    display: none;
+  }
+  .workspace-actions .workspace-setup {
+    width: 34px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .dock-stats button span {
+    display: none;
+  }
+  .dock-stats button svg {
+    display: block;
+  }
+  .dock-controls .ui-select.dock-engine {
+    max-width: 154px;
+  }
+  .workspace-sources .ui-tabs {
+    gap: 9px;
+  }
+  .workspace-sources .ui-tabs button {
+    font-size: 13px;
+  }
+  .workspace-sources .ui-tabs button:not(:first-child) {
+    padding-inline: 7px;
+  }
+}
+@container mod-work (max-width: 875px) {
+  .hero-status {
+    position: absolute;
+    clip-path: inset(100%);
+    height: 1px;
+    width: 1px;
+  }
+  .dock-controls .dock-check span,
+  .dock-controls .dock-pack span {
+    display: none;
+  }
+  .dock-controls .dock-check .check-count {
+    display: block;
+  }
+  .dock-controls .dock-check {
+    gap: 3px;
+    padding: 0 7px;
+  }
+  .workspace-head .install-now {
+    padding-inline: 10px;
+  }
+  .workspace-head .desk-profile-picker {
+    max-width: 21vw;
+  }
+  .work-title .desk-game-mark {
+    display: none;
+  }
+  .desk-profile-picker {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  .workspace-head .workspace-folder {
+    display: none;
+  }
+}
+@container mod-work (max-width: 705px) {
+  .workspace-head {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .workspace-head .work-title {
+    max-width: 46%;
+  }
+  .workspace-head .desk-profile-picker {
+    max-width: 49%;
+  }
+  .workspace-actions {
+    width: 100%;
+  }
+  .workspace-actions .install-split {
+    margin-left: auto;
+  }
+  .workspace-sources .ui-tabs button > svg,
+  .source-queue > svg {
+    display: none;
+  }
+  .dock-stats .save-state {
+    display: none;
+  }
+  .launch-dock {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .dock-controls {
+    margin-left: auto;
+  }
+  .workspace-sources .ui-tabs {
+    gap: 5px;
+  }
+  .workspace-sources {
+    gap: 6px;
+  }
+}
+@media (max-height: 685px) {
+  .tool-return {
+    height: 32px;
+  }
+  .workspace-head {
+    padding-block: 8px;
+  }
+  .work-title .desk-game-mark {
+    max-height: 34px;
+    width: 70px;
+  }
+  .workspace-sources .ui-tabs button {
+    min-height: 32px;
+    font-size: 13px;
+  }
+  .workspace-actions .ui-button {
+    min-height: 32px;
+    height: 32px;
+  }
+  .mods-page .manager-toolbar {
+    padding-block: 7px 5px;
+  }
+  .mods-page .mod-rank-hint {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  .mods-page .launch-dock {
+    min-height: 48px;
+    padding-block: 6px;
+    margin-top: 3px;
+  }
+  .dock-controls .hero-launch {
+    height: 34px;
+    min-height: 34px;
+  }
+  .inventory-list .ui-empty {
+    gap: 6px;
+    padding-block: 8px;
+  }
+  .inventory-list .ui-empty .ui-actions {
+    margin-top: 3px;
+  }
+  .mods-page > .launch-guide,
+  .mods-page > .launch-alerts,
+  .mods-page > .workspace-feedback {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 555px) {
+  .inventory-list .ui-empty > span:first-child {
+    display: none;
+  }
+  .inventory-list .ui-empty {
+    min-height: 130px;
+  }
+  .workspace-head .work-title h1 {
+    font-size: 17px;
+  }
+  .inventory-split .mod-rank-hint {
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .workspace-sources .ui-tabs button {
+    min-height: 30px;
+  }
+  .mods-page > .launch-alerts .ui-notice,
+  .workspace-feedback .ui-notice {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-layer {
+    animation: none;
+  }
+}
+
+.resource-return {
+  display: flex;
+  align-items: center;
+  flex: none;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+.unlisted-folders {
+  padding-block: 10px;
+  color: var(--text-secondary);
+}
+.unlisted-folders details {
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--hover);
+  border-radius: 6px;
+}
+.unlisted-folders summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.unlisted-folders .installation-actions {
+  margin-top: 10px;
+}
+.unlisted-folders .root-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mods-page > .pack-view {
+  order: 2;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.pack-heading, .pack-view h3, .pack-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pack-heading > div { flex: 1; min-width: 0; }
+.pack-heading > svg, .pack-view h3 svg { color: var(--accent); flex-shrink: 0; }
+.pack-heading { margin-bottom: 12px; flex-wrap: wrap; }
+.pack-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block: 16px;
+}
+.pack-tools .search-control { flex: 1 1 250px; max-width: 520px; }
+.pack-save { font-size: 14px; overflow-wrap: anywhere; }
+.pack-view h3 { margin: 18px 0 8px; font-size: 14px; }
+.pack-item { padding: 9px 0; border-top: 1px solid var(--border-subtle); }
+.pack-item > span { min-width: 2.5em; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.pack-item p { margin: 2px 0 0; }
+
+/* Downloads stay alongside the current list. Details and diagnostics retain
+   the full workspace width and the same back/Esc behavior. */
+.mod-workspace[inert][data-behind-drawer="true"] { visibility: visible; }
+.tool-layer[data-drawer="true"] {
+  --tray-width: min(580px, 100%);
+  align-items: flex-end;
+  background: transparent;
+  animation: none;
+}
+.drawer-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  background: rgb(0 0 0 / 38%);
+}
+.tool-layer[data-drawer="true"] > :is(.tool-return, .app-page) {
+  width: var(--tray-width);
+  margin-inline: auto 0;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-default);
+  padding-inline: 16px;
+  animation: slide-downloads var(--motion-panel) var(--ease-standard);
+}
+.tool-layer[data-drawer="true"] .library-pane .manager-toolbar { flex-wrap: wrap; }
+.tool-layer[data-drawer="true"] .library-pane :is(.ui-panel-bar, .library-row) { flex-wrap: wrap; }
+.tool-layer[data-drawer="true"] .library-pane .entry-text { min-width: 100px; }
+@keyframes slide-downloads { from { transform: translateX(14px); opacity: 0; } }

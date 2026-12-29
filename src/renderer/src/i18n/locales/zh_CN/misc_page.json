@@ -1,0 +1,328 @@
+{
+  "page_subtitle": "管理本地存档备份，查询战绩或检查无缝联机 Mod 更新。",
+  "win_rate": "胜率",
+  "total_games": "总场次",
+  "victories": "获胜场次",
+  "duration": "游戏时长",
+  "view_details": "查看详情",
+  "save_auto_backup_config_failed": "无法保存自动备份设置",
+  "read_backup_list_failed": "无法读取备份列表",
+  "read_auto_backup_config_failed": "无法读取自动备份设置",
+  "select_backup_dir_failed": "无法选择备份目录",
+  "preparing_backup": "正在准备备份…",
+  "restoring_backup": "正在还原备份…",
+  "restore_failed": "还原失败",
+  "delete_failed": "删除失败",
+  "select_save_failed": "无法选择存档",
+  "steam_id_format_error": "Steam ID 应为 17 位数字",
+  "converting_save": "正在处理存档…",
+  "convert_failed": "存档转换失败",
+  "check_failed": "检查失败",
+  "downloading_seamless": "正在下载无缝联机 Mod…",
+  "download_failed": "下载失败",
+  "open_solution_failed": "无法打开手柄指南",
+  "querying": "正在查询…",
+  "query_failed": "战绩查询失败",
+  "open_details_failed": "无法打开详情",
+  "switch_language_failed": "语言切换失败",
+  "simplified_chinese": "简体中文",
+  "record_search_hint": "仅能查询已上传战绩的玩家。",
+  "save_convert_subtitle": "请先备份原始存档。",
+  "convert_warning": "此操作不可撤销，请先备份原始存档。",
+  "select_file": "选择文件",
+  "steam_id_placeholder": "输入 17 位 Steam ID",
+  "processing": "正在处理…",
+  "backup_subtitle": "选择存档目录，创建、还原或删除 CDBAK 备份。",
+  "browse": "浏览",
+  "auto_backup_on_launch": "启动时自动备份",
+  "restore_overwrite_warning": "还原会替换当前存档目录。",
+  "no_backups": "暂无备份",
+  "restore": "还原",
+  "delete": "删除",
+  "not_installed": "未安装",
+  "page_title": "存档与战绩",
+  "section": {
+    "seamless_mod": "无缝MOD更新",
+    "player_search": "战绩查询",
+    "save_backup": "存档备份管理",
+    "save_converter": "存档转换"
+  },
+  "seamless_mod": {
+    "title": "🔄 无缝MOD更新",
+    "current_version": "当前版本",
+    "checking": "检查中...",
+    "not_installed": "未安装",
+    "check_failed": "检查失败",
+    "can_update": "可更新",
+    "latest": "最新",
+    "button": {
+      "check_update": "检查更新",
+      "download_update": "下载更新",
+      "downloading": "下载中...",
+      "install_complete": "安装完成",
+      "is_latest": "已是最新",
+      "gamepad_fix": "🎮 无缝mod手柄问题解决方案"
+    },
+    "status": {
+      "preparing": "准备下载 v{version}...",
+      "downloading": "下载中: {status}",
+      "complete": "v{version} 安装完成 (已清理临时文件和备份)"
+    },
+    "error": {
+      "no_update_info": "错误: 没有可用的更新信息",
+      "update_failed": "更新失败: {error}",
+      "check_failed": "检查失败: {error}"
+    }
+  },
+  "player_search": {
+    "title": "🎮 战绩查询(需使用过战绩上传mod)",
+    "placeholder": "输入用户名或Steam ID...",
+    "button": {
+      "search": "🔍",
+      "view_details": "查看详情"
+    },
+    "status": {
+      "initial": "💡 输入用户名或Steam ID",
+      "searching": "🔄 搜索中...",
+      "not_found": "未找到该用户",
+      "error": "❌ {error}"
+    },
+    "error": {
+      "empty_input": "请输入用户名或Steam ID"
+    },
+    "result": {
+      "summary": "👤 {username} | 🎮 总计{total_games}场 | 🏆 {total_wins}胜 | 📊 {win_rate:.1f}% | ⏱️ {time_str}"
+    }
+  },
+  "save_backup": {
+    "title": "🛡️ 存档备份管理",
+    "path_setting": {
+      "title": "📂 存档路径设置",
+      "placeholder": "请选择存档文件夹路径...",
+      "button": "📁",
+      "tooltip": "选择存档文件夹"
+    },
+    "operation": {
+      "title": "🔧 备份操作",
+      "create": "创建备份",
+      "restore": "恢复备份",
+      "delete": "删除备份",
+      "creating": "备份中...",
+      "restoring": "恢复中...",
+      "progress": "{operation}中... {progress}%"
+    },
+    "list": {
+      "title": "📋 备份列表 (CDBAK)",
+      "warning": "⚠️ 恢复存档将覆盖当前存档！",
+      "empty": "暂无备份文件"
+    },
+    "settings": {
+      "title": "⚙️ 备份设置",
+      "auto_backup": "启动时自动备份",
+      "keep_count": "保留数量:",
+      "tooltip_disabled": "请先选择存档文件夹路径",
+      "tooltip_enabled": "启动时自动备份"
+    },
+    "dialog": {
+      "title": {
+        "warning": "警告",
+        "error": "错误",
+        "info": "提示",
+        "success": "成功",
+        "backup_success": "备份成功",
+        "backup_failed": "备份失败",
+        "restore_success": "恢复成功",
+        "restore_failed": "恢复失败",
+        "delete_success": "成功",
+        "delete_failed": "错误",
+        "restore_confirm": "确认恢复",
+        "delete_confirm": "确认删除"
+      },
+      "select_path_first": "请先选择存档文件夹路径",
+      "path_not_exist": "选择的存档路径不存在",
+      "select_backup_first": "请先选择要{operation}的备份文件",
+      "no_backup_available": "当前没有可用的备份文件",
+      "backup_not_exist": "备份文件不存在",
+      "restore_confirm": "⚠️ 恢复操作将覆盖当前存档！\n\n备份文件: {file}\n目标路径: {path}\n\n建议在恢复前先创建当前存档的备份。\n确定要继续吗？",
+      "delete_confirm": "确定要删除备份文件吗？\n\n文件: {file}\n\n此操作不可撤销！",
+      "backup_success": "备份创建成功！\n文件: {file}\n大小: {size}MB\n位置: {path}",
+      "restore_success": "存档恢复成功！\n已恢复到: {path}",
+      "delete_success": "备份文件已删除",
+      "restore_button": "恢复",
+      "delete_button": "删除",
+      "cancel_button": "取消"
+    },
+    "error": {
+      "backup_failed": "备份失败: {error}",
+      "restore_failed": "恢复失败: {error}",
+      "delete_failed": "删除失败: {error}"
+    }
+  },
+  "save_converter": {
+    "title": "🔄 存档转换",
+    "warning": {
+      "title": "转换过程不可逆，请先备份原始存档"
+    },
+    "file_selection": {
+      "title": "📁 选择存档文件",
+      "placeholder": "请选择存档文件...",
+      "button": "选择文件"
+    },
+    "steam_id": {
+      "title": "🆔 输入Steam ID",
+      "placeholder": "输入你的17位Steam ID...",
+      "button": "📁",
+      "tooltip": "定位存档文件夹"
+    },
+    "button": {
+      "convert": "开始转换",
+      "converting": "转换中...",
+      "help": "❓ 使用说明"
+    },
+    "progress": {
+      "reading": "正在读取存档文件...",
+      "parsing": "正在解析文件结构...",
+      "decrypting": "正在解密 {count} 个数据条目...",
+      "replacing": "正在替换Steam ID...",
+      "checksum": "正在重新计算校验和...",
+      "saving": "正在保存转换后的文件...",
+      "complete": "转换完成！"
+    },
+    "dialog": {
+      "title": {
+        "warning": "警告",
+        "error": "错误",
+        "info": "提示",
+        "convert_confirm": "确认转换",
+        "convert_success": "转换完成",
+        "convert_failed": "转换失败"
+      },
+      "select_file_first": "请先选择存档文件！",
+      "enter_steam_id": "请输入Steam ID！",
+      "invalid_steam_id": "Steam ID格式错误！\n\nSteam ID必须是17位纯数字，例如：76561198000000000\n你可以在Steam个人资料页面的URL中找到你的Steam ID",
+      "file_not_exist": "选择的文件不存在：\n{path}",
+      "confirm_convert": "即将开始存档转换：\n\n源文件：{file}\n目标Steam ID：{steam_id}\n\n⚠️ 请确保已备份原始存档文件！\n转换过程不可逆，是否继续？",
+      "convert_success": "🎉 存档转换成功完成！\n\n{message}\n\n📋 使用说明：\n1. 将转换后的文件复制到游戏存档目录\n2. 启动游戏即可使用转换后的存档\n3. 如有问题，请恢复原始备份文件\n\n💡 提示：建议在使用前先测试存档是否正常加载",
+      "save_folder_opened": "已打开存档文件夹，请查看文件夹名称获取Steam ID",
+      "save_folder_not_found": "未找到存档文件夹，请确保游戏已运行过",
+      "locate_failed": "定位存档文件夹失败: {error}",
+      "convert_button": "开始转换",
+      "cancel_button": "取消"
+    },
+    "error": {
+      "format_error": "文件格式错误：\n{error}\n\n可能的原因：\n• 选择的不是有效的Nightreign存档文件\n• 文件已损坏或不完整\n• 文件不是支持的格式\n\n解决方案：\n• 确保选择正确的存档文件\n• 重新从游戏目录复制存档文件",
+      "decrypt_error": "解密错误：\n{error}\n\n可能的原因：\n• 存档文件已损坏\n• 文件被其他程序修改过\n• 不是Nightreign的存档文件\n\n解决方案：\n• 使用原始的、未修改的存档文件\n• 确认文件来源的可靠性",
+      "permission_error": "文件权限错误：\n{error}\n\n可能的原因：\n• 文件被其他程序占用\n• 没有写入权限\n• 目标路径不存在\n\n解决方案：\n• 关闭可能占用文件的程序\n• 以管理员身份运行程序\n• 选择其他保存位置",
+      "convert_failed": "转换失败：\n{error}\n\n建议：\n• 检查文件是否完整\n• 确认Steam ID格式正确\n• 重新尝试转换\n• 如问题持续，请联系技术支持"
+    },
+    "help": {
+      "title": "存档转换使用说明",
+      "content": "🎯 转换原理：\n修改存档文件中的Steam ID，使其他玩家的存档能在你的账户下使用。\n\n📋 操作步骤：\n1. 选择要转换的.sl2存档文件；      2. 输入你的17位Steam ID\n3. 点击开始转换，选择保存位置； 4. 将转换后的文件复制到游戏存档目录\n\n🔍 如何获取Steam ID：\n• Steam个人主页链接：\n   https://steamcommunity.com/profiles/76561198378589834/\n   其中 76561198368389836 就是Steam ID\n\n• 本地存档文件夹：\n   C:\\Users\\用户名\\AppData\\Roaming\\Nightreign\\76521198568389835\n   文件夹名称就是Steam ID，点击 📁 按钮可直接打开存档文件夹\n\n⚠️ 重要提醒：\n• 转换前务必备份原始存档，转换过程不可逆，请谨慎操作\n• 支持格式：.sl2、.co2存档文件，转换后请先测试存档是否正常加载\n\n💡 技术说明：\nAES-CBC解密算法处理存档文件替换其中的Steam ID并重新计算校验和确保文件完整性。",
+      "close": "关闭"
+    }
+  },
+  "other": {
+    "hint": "💡 更多功能正在开发中，敬请期待...",
+    "gamepad_solution": {
+      "opened": "已打开手柄问题解决方案",
+      "not_found": "未找到解决方案文件: OnlineFix/无缝手柄问题解决方案.png",
+      "error": "打开文件失败: {error}"
+    }
+  },
+  "file_dialog": {
+    "select_save_file": "选择Nightreign存档文件",
+    "save_converted_file": "保存转换后的存档文件",
+    "save_file_filter": "存档文件 (*.sl2 *.sl *.co2);;SL2 Files (*.sl2);;SL Files (*.sl);;CO2 Files (*.co2);;All Files (*.*)"
+  },
+  "worker": {
+    "backup": {
+      "preparing": "正在准备备份...",
+      "compressing": "正在压缩存档文件...",
+      "compressing_progress": "正在压缩文件 {current}/{total}",
+      "complete": "备份完成！",
+      "source_not_exist": "源路径不存在: {path}"
+    },
+    "restore": {
+      "preparing": "正在准备恢复...",
+      "extracting": "正在解压备份文件...",
+      "extracting_progress": "正在恢复文件 {current}/{total}",
+      "complete": "恢复完成！",
+      "backup_not_exist": "备份文件不存在: {path}"
+    },
+    "converter": {
+      "reading": "正在读取存档文件...",
+      "parsing": "正在解析文件结构...",
+      "decrypting": "正在解密 {count} 个数据条目...",
+      "replacing": "正在替换Steam ID...",
+      "checksum": "正在重新计算校验和...",
+      "saving": "正在保存转换后的文件...",
+      "complete": "转换完成！",
+      "success": "成功转换存档文件！\n修改了 {count} 个数据条目\n保存到: {path}",
+      "invalid_bnd4": "不是有效的SL2存档文件（缺少BND4头）",
+      "decrypt_failed": "解密失败: {error}"
+    },
+    "mod_checker": {
+      "no_version_info": "无法获取最新版本信息",
+      "check_failed": "检查更新失败: {error}"
+    },
+    "mod_downloader": {
+      "downloading": "开始下载 SeamlessCoop v{version}...",
+      "download_complete": "下载完成，正在安装...",
+      "installing": "正在安装...",
+      "saving_version": "正在保存版本信息...",
+      "cleaning": "正在清理临时文件...",
+      "complete": "安装完成！",
+      "success": "SeamlessCoop v{version} 安装成功！",
+      "download_failed": "下载失败: {error}",
+      "install_failed": "安装失败: {error}",
+      "folder_not_found": "下载的文件中未找到SeamlessCoop文件夹"
+    },
+    "player_search": {
+      "search_failed": "搜索失败: {error}",
+      "user_not_found": "未找到该用户",
+      "network_failed": "网络请求失败: {error}",
+      "format_error": "搜索结果格式错误",
+      "no_data": "未找到用户数据"
+    }
+  },
+  "enter_save_path": "请输入存档路径",
+  "convert_required": "请填写文件路径和 Steam ID",
+  "has_update": "发现新版本",
+  "no_update": "已是最新版本",
+  "record_search_title": "战绩查询",
+  "record_placeholder": "输入用户名或 Steam ID...",
+  "search_btn": "搜索",
+  "save_convert_title": "存档转换",
+  "save_file_label": "选择存档文件",
+  "save_file_placeholder": "请选择 .sl2 存档文件...",
+  "target_steam_id": "输入 Steam ID",
+  "convert_btn": "开始转换",
+  "backup_title": "存档备份管理",
+  "source_path": "存档路径设置",
+  "source_placeholder": "请选择存档文件夹路径...",
+  "create_backup": "创建备份",
+  "backup_list": "备份列表",
+  "seamless_title": "无缝 MOD 更新",
+  "check_update": "检查更新",
+  "download_update": "下载更新",
+  "backup_success": "备份已保存到 {{path}}",
+  "backup_failed": "备份失败",
+  "restore_confirm": "请先关闭游戏。恢复 {{name}} 会替换整个目标文件夹。原文件夹将保留在同级目录，名称中含有 _backup_before_restore。",
+  "native_backup_title": "存档备份",
+  "clear_source": "清空存档路径并关闭自动备份",
+  "auto_disable_pending": "保存设置后自动备份才会关闭。在此之前仍会使用原目录。",
+  "restore_original": "恢复前的原存档保留在",
+  "dismiss_recovery": "收起原存档路径",
+  "delete_confirm": "确定删除备份 {{name}} 吗？此操作不可撤销。",
+  "backup_deleted": "已删除备份 {{name}}",
+  "convert_confirm": "转换会直接修改所选存档，并生成 .bak 备份。确定将 {{file}} 绑定到 {{steam_id}} 吗？",
+  "player_found": "找到玩家: {{username}} (总场次: {{total_games}}, 胜利: {{total_wins}})",
+  "current_version": "当前版本: {{version}}",
+  "unknown_error": "未知错误",
+  "guide": {
+    "close": "关闭",
+    "note": "以下为 Python 版 OnlineFix 包附带的原始图文指南（中文）。仅适用于对应的黑夜君临无缝联机环境；Steam 界面可能随版本变化。",
+    "alt": "无缝手柄设置原始步骤图：配置 Steam Input 文件，重启 Steam，连接手柄并选择布局。"
+  },
+  "seamless_gamepad_fix": "无缝mod手柄问题解决方案"
+}

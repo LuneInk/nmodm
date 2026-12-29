@@ -1,0 +1,27 @@
+{
+  "cleanup_btn": "一键清理",
+  "workbench": {
+    "title": "ME3 Mod 管理工作台",
+    "description": "集中管理 Mod、原生 DLL 和启动预设。从整理加载配置到启动游戏，让每一次游玩都有清晰的配置。",
+    "manage_mods": "管理 Mod",
+    "launch_presets": "预设与启动",
+    "current_setup": "当前配置",
+    "path_configured": "已设置游戏路径",
+    "path_missing": "先配置你的游戏",
+    "path_hint": "设置游戏路径，再准备 ME3 和需要启用的 Mod。",
+    "configure": "游戏配置",
+    "configure_desc": "设置游戏路径，检查启动所需的环境。",
+    "tools": "准备工具",
+    "tools_desc": "安装或管理 ME3，按需要准备辅助工具。",
+    "mods": "整理 Mod",
+    "mods_desc": "扫描 Mod 与 DLL，调整启用状态、加载规则并检查文件冲突。",
+    "workflow": "从配置到启动",
+    "utilities": "辅助工具",
+    "utilities_desc": "按需要使用联机与存档工具；启动异常时可清理残留进程。",
+    "network": "虚拟局域网",
+    "save_tools": "存档与其他工具",
+    "compatibility": "游戏适配说明",
+    "compatibility_desc": "艾尔登法环已接入 Mod/DLL 管理和 ME3 启动。存档、Nighter 和专属联机工具仍仅适用于黑夜君临。",
+    "repository": "项目仓库"
+  }
+}

@@ -1,0 +1,1361 @@
+{
+  "apiCount": 96,
+  "missingHandlers": [],
+  "unexposedHandlers": [
+    {
+      "channel": "config:ensure-onlinefix",
+      "handler": "src/main/ipcHandlers.ts:505"
+    },
+    {
+      "channel": "system:get-running-processes",
+      "handler": "src/main/ipcHandlers.ts:544"
+    },
+    {
+      "channel": "dll:unload-steamclient",
+      "handler": "src/main/ipcHandlers.ts:1319"
+    },
+    {
+      "channel": "dll:restart-steam",
+      "handler": "src/main/ipcHandlers.ts:1323"
+    }
+  ],
+  "apis": [
+    {
+      "name": "minimize",
+      "preload": "src/preload/index.ts:88",
+      "transports": [
+        {
+          "kind": "send",
+          "channel": "window-minimize",
+          "handler": "src/main/ipcHandlers.ts:364"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:82"
+      ]
+    },
+    {
+      "name": "maximize",
+      "preload": "src/preload/index.ts:89",
+      "transports": [
+        {
+          "kind": "send",
+          "channel": "window-maximize",
+          "handler": "src/main/ipcHandlers.ts:365"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:89"
+      ]
+    },
+    {
+      "name": "close",
+      "preload": "src/preload/index.ts:90",
+      "transports": [
+        {
+          "kind": "send",
+          "channel": "window-close",
+          "handler": "src/main/ipcHandlers.ts:369"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:96"
+      ]
+    },
+    {
+      "name": "getGamePath",
+      "preload": "src/preload/index.ts:92",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:get-game-path",
+          "handler": "src/main/ipcHandlers.ts:375"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:23"
+      ]
+    },
+    {
+      "name": "setGamePath",
+      "preload": "src/preload/index.ts:93",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:set-game-path",
+          "handler": "src/main/ipcHandlers.ts:385"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:51"
+      ]
+    },
+    {
+      "name": "browseGamePath",
+      "preload": "src/preload/index.ts:94",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:browse-game-path",
+          "handler": "src/main/ipcHandlers.ts:393"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:99"
+      ]
+    },
+    {
+      "name": "browseSaveFile",
+      "preload": "src/preload/index.ts:95",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:browse-save-file",
+          "handler": "src/main/ipcHandlers.ts:407"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:254"
+      ]
+    },
+    {
+      "name": "openExternalUrl",
+      "preload": "src/preload/index.ts:96",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "shell:open-external",
+          "handler": "src/main/ipcHandlers.ts:423"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:352"
+      ]
+    },
+    {
+      "name": "cleanupProcesses",
+      "preload": "src/preload/index.ts:98",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "system:cleanup-processes",
+          "handler": "src/main/ipcHandlers.ts:539"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:42"
+      ]
+    },
+    {
+      "name": "eslDeploy",
+      "preload": "src/preload/index.ts:100",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:deploy",
+          "handler": "src/main/ipcHandlers.ts:550"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:87"
+      ]
+    },
+    {
+      "name": "eslGetStatus",
+      "preload": "src/preload/index.ts:101",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:get-status",
+          "handler": "src/main/ipcHandlers.ts:563"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:57"
+      ]
+    },
+    {
+      "name": "eslReadConfig",
+      "preload": "src/preload/index.ts:102",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:read-config",
+          "handler": "src/main/ipcHandlers.ts:569"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:73"
+      ]
+    },
+    {
+      "name": "eslWriteConfig",
+      "preload": "src/preload/index.ts:103",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:write-config",
+          "handler": "src/main/ipcHandlers.ts:583"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:106"
+      ]
+    },
+    {
+      "name": "eslLaunchLoader",
+      "preload": "src/preload/index.ts:105",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:launch-loader",
+          "handler": "src/main/ipcHandlers.ts:623"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:118"
+      ]
+    },
+    {
+      "name": "eslExitLan",
+      "preload": "src/preload/index.ts:106",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:exit-lan",
+          "handler": "src/main/ipcHandlers.ts:633"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:132"
+      ]
+    },
+    {
+      "name": "eslCheckDll",
+      "preload": "src/preload/index.ts:107",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:check-dll",
+          "handler": "src/main/ipcHandlers.ts:654"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:58",
+        "src/renderer/src/pages/LanGamingPage.tsx:149"
+      ]
+    },
+    {
+      "name": "eslLocateSave",
+      "preload": "src/preload/index.ts:108",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "esl:locate-save",
+          "handler": "src/main/ipcHandlers.ts:678"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/LanGamingPage.tsx:163"
+      ]
+    },
+    {
+      "name": "startEasyTier",
+      "preload": "src/preload/index.ts:110",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:start",
+          "handler": "src/main/ipcHandlers.ts:700"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:245"
+      ]
+    },
+    {
+      "name": "stopEasyTier",
+      "preload": "src/preload/index.ts:112",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:stop",
+          "handler": "src/main/ipcHandlers.ts:756"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:266"
+      ]
+    },
+    {
+      "name": "getEasyTierStatus",
+      "preload": "src/preload/index.ts:113",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:get-status",
+          "handler": "src/main/ipcHandlers.ts:765"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:137",
+        "src/renderer/src/pages/VirtualLanPage.tsx:174"
+      ]
+    },
+    {
+      "name": "onEasyTierLog",
+      "preload": "src/preload/index.ts:114",
+      "transports": [
+        {
+          "kind": "on",
+          "channel": "easytier:log",
+          "handler": null
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:217"
+      ]
+    },
+    {
+      "name": "onEasyTierStatusChanged",
+      "preload": "src/preload/index.ts:119",
+      "transports": [
+        {
+          "kind": "on",
+          "channel": "easytier:status-changed",
+          "handler": null
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:218"
+      ]
+    },
+    {
+      "name": "getEasyTierInstallStatus",
+      "preload": "src/preload/index.ts:125",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:install-status",
+          "handler": "src/main/ipcHandlers.ts:773"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:138",
+        "src/renderer/src/pages/VirtualLanPage.tsx:175"
+      ]
+    },
+    {
+      "name": "easytierListRooms",
+      "preload": "src/preload/index.ts:126",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:list-rooms",
+          "handler": "src/main/ipcHandlers.ts:781"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:116"
+      ]
+    },
+    {
+      "name": "easytierJoinRoom",
+      "preload": "src/preload/index.ts:127",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:join-room",
+          "handler": "src/main/ipcHandlers.ts:793"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:287"
+      ]
+    },
+    {
+      "name": "easytierPingServer",
+      "preload": "src/preload/index.ts:129",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:ping-server",
+          "handler": "src/main/ipcHandlers.ts:838"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:151"
+      ]
+    },
+    {
+      "name": "easytierGetPeers",
+      "preload": "src/preload/index.ts:130",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:get-peers",
+          "handler": "src/main/ipcHandlers.ts:849"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:126"
+      ]
+    },
+    {
+      "name": "saveEasyTierConfig",
+      "preload": "src/preload/index.ts:131",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:save-config",
+          "handler": "src/main/ipcHandlers.ts:865"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:244",
+        "src/renderer/src/pages/VirtualLanPage.tsx:330"
+      ]
+    },
+    {
+      "name": "loadEasyTierConfig",
+      "preload": "src/preload/index.ts:132",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:load-config",
+          "handler": "src/main/ipcHandlers.ts:874"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:193"
+      ]
+    },
+    {
+      "name": "getEasyTierConfigFile",
+      "preload": "src/preload/index.ts:133",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier:get-config-file",
+          "handler": "src/main/ipcHandlers.ts:882"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:404"
+      ]
+    },
+    {
+      "name": "scanMods",
+      "preload": "src/preload/index.ts:135",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:scan",
+          "handler": "src/main/ipcHandlers.ts:896"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:158",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:418"
+      ]
+    },
+    {
+      "name": "saveModsConfig",
+      "preload": "src/preload/index.ts:136",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:save-config",
+          "handler": "src/main/ipcHandlers.ts:903"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:116"
+      ]
+    },
+    {
+      "name": "scanNatives",
+      "preload": "src/preload/index.ts:137",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:scan-natives",
+          "handler": "src/main/ipcHandlers.ts:928"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:159",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:420"
+      ]
+    },
+    {
+      "name": "addExternalMod",
+      "preload": "src/preload/index.ts:138",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:add-external",
+          "handler": "src/main/ipcHandlers.ts:935"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:219"
+      ]
+    },
+    {
+      "name": "addExternalNative",
+      "preload": "src/preload/index.ts:139",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:add-native",
+          "handler": "src/main/ipcHandlers.ts:946"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:236"
+      ]
+    },
+    {
+      "name": "clearModsConfig",
+      "preload": "src/preload/index.ts:140",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:clear-config",
+          "handler": "src/main/ipcHandlers.ts:957"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:186"
+      ]
+    },
+    {
+      "name": "getModsConfigPreview",
+      "preload": "src/preload/index.ts:141",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:preview-config",
+          "handler": "src/main/ipcHandlers.ts:966"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:106"
+      ]
+    },
+    {
+      "name": "loadNrscSettings",
+      "preload": "src/preload/index.ts:142",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:load-nrsc-settings",
+          "handler": "src/main/ipcHandlers.ts:972"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:312"
+      ]
+    },
+    {
+      "name": "saveNrscSettings",
+      "preload": "src/preload/index.ts:143",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "mods:save-nrsc-settings",
+          "handler": "src/main/ipcHandlers.ts:984"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:323"
+      ]
+    },
+    {
+      "name": "quickLaunch",
+      "preload": "src/preload/index.ts:145",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:run",
+          "handler": "src/main/ipcHandlers.ts:995"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ModsPage.tsx:207",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:129"
+      ]
+    },
+    {
+      "name": "getLaunchParams",
+      "preload": "src/preload/index.ts:146",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:get-params",
+          "handler": "src/main/ipcHandlers.ts:1023"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:88"
+      ]
+    },
+    {
+      "name": "saveLaunchParams",
+      "preload": "src/preload/index.ts:147",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:save-params",
+          "handler": "src/main/ipcHandlers.ts:1030"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:153"
+      ]
+    },
+    {
+      "name": "scanPresets",
+      "preload": "src/preload/index.ts:148",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:scan-presets",
+          "handler": "src/main/ipcHandlers.ts:1054"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:65",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:430"
+      ]
+    },
+    {
+      "name": "launchPreset",
+      "preload": "src/preload/index.ts:149",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:launch-preset",
+          "handler": "src/main/ipcHandlers.ts:1068"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:142"
+      ]
+    },
+    {
+      "name": "savePreset",
+      "preload": "src/preload/index.ts:150",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:save-preset",
+          "handler": "src/main/ipcHandlers.ts:1100"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:465"
+      ]
+    },
+    {
+      "name": "deletePreset",
+      "preload": "src/preload/index.ts:151",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "quick-launch:delete-preset",
+          "handler": "src/main/ipcHandlers.ts:1113"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:482"
+      ]
+    },
+    {
+      "name": "nighterIsInstalled",
+      "preload": "src/preload/index.ts:153",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "nighter:is-installed",
+          "handler": "src/main/ipcHandlers.ts:1036"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:99"
+      ]
+    },
+    {
+      "name": "nighterLoadConfig",
+      "preload": "src/preload/index.ts:154",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "nighter:load-config",
+          "handler": "src/main/ipcHandlers.ts:1040"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:100"
+      ]
+    },
+    {
+      "name": "nighterSaveConfig",
+      "preload": "src/preload/index.ts:155",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "nighter:save-config",
+          "handler": "src/main/ipcHandlers.ts:1045"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:163"
+      ]
+    },
+    {
+      "name": "nighterResetConfig",
+      "preload": "src/preload/index.ts:156",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "nighter:reset-config",
+          "handler": "src/main/ipcHandlers.ts:1049"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/QuickLaunchPage.tsx:177"
+      ]
+    },
+    {
+      "name": "runBackup",
+      "preload": "src/preload/index.ts:158",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "backup:run",
+          "handler": "src/main/ipcHandlers.ts:1124"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:209"
+      ]
+    },
+    {
+      "name": "onBackupProgress",
+      "preload": "src/preload/index.ts:159",
+      "transports": [
+        {
+          "kind": "on",
+          "channel": "backup:progress",
+          "handler": null
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:186"
+      ]
+    },
+    {
+      "name": "getNetworkStatus",
+      "preload": "src/preload/index.ts:165",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "network:status",
+          "handler": "src/main/ipcHandlers.ts:1132"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/VirtualLanPage.tsx:182",
+        "src/renderer/src/pages/VirtualLanPage.tsx:353",
+        "src/renderer/src/pages/VirtualLanPage.tsx:371"
+      ]
+    },
+    {
+      "name": "optimizeNetwork",
+      "preload": "src/preload/index.ts:166",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "network:optimize",
+          "handler": "src/main/ipcHandlers.ts:1133"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "restoreNetwork",
+      "preload": "src/preload/index.ts:167",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "network:restore",
+          "handler": "src/main/ipcHandlers.ts:1134"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "getAppVersion",
+      "preload": "src/preload/index.ts:168",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "app:version",
+          "handler": "src/main/ipcHandlers.ts:372"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:32"
+      ]
+    },
+    {
+      "name": "getGameInfo",
+      "preload": "src/preload/index.ts:170",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:get-game-info",
+          "handler": "src/main/ipcHandlers.ts:432"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:77",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:75"
+      ]
+    },
+    {
+      "name": "getSoftwarePaths",
+      "preload": "src/preload/index.ts:171",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:get-software-paths",
+          "handler": "src/main/ipcHandlers.ts:457"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:78"
+      ]
+    },
+    {
+      "name": "applyCrack",
+      "preload": "src/preload/index.ts:172",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:apply-crack",
+          "handler": "src/main/ipcHandlers.ts:466"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:133"
+      ]
+    },
+    {
+      "name": "removeCrack",
+      "preload": "src/preload/index.ts:173",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:remove-crack",
+          "handler": "src/main/ipcHandlers.ts:470"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:134"
+      ]
+    },
+    {
+      "name": "restoreSteamApiDll",
+      "preload": "src/preload/index.ts:174",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:restore-steam-api",
+          "handler": "src/main/ipcHandlers.ts:474"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "repairOnlineFixFiles",
+      "preload": "src/preload/index.ts:175",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:repair-onlinefix",
+          "handler": "src/main/ipcHandlers.ts:487"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "getCrackStatus",
+      "preload": "src/preload/index.ts:176",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:get-crack-status",
+          "handler": "src/main/ipcHandlers.ts:500"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/ConfigPage.tsx:79",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:76"
+      ]
+    },
+    {
+      "name": "checkSystemStatus",
+      "preload": "src/preload/index.ts:177",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:check-system",
+          "handler": "src/main/ipcHandlers.ts:511"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "fixSystem",
+      "preload": "src/preload/index.ts:178",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "config:fix-system",
+          "handler": "src/main/ipcHandlers.ts:532"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "getMe3Status",
+      "preload": "src/preload/index.ts:180",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:get-status",
+          "handler": "src/main/ipcHandlers.ts:1137"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:85",
+        "src/renderer/src/pages/QuickLaunchPage.tsx:77"
+      ]
+    },
+    {
+      "name": "getMe3Latest",
+      "preload": "src/preload/index.ts:181",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:get-latest",
+          "handler": "src/main/ipcHandlers.ts:1138"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:98"
+      ]
+    },
+    {
+      "name": "downloadMe3Portable",
+      "preload": "src/preload/index.ts:182",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:download-portable",
+          "handler": "src/main/ipcHandlers.ts:1139"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:281"
+      ]
+    },
+    {
+      "name": "downloadMe3Installer",
+      "preload": "src/preload/index.ts:183",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:download-installer",
+          "handler": "src/main/ipcHandlers.ts:1303"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:281"
+      ]
+    },
+    {
+      "name": "cancelDownload",
+      "preload": "src/preload/index.ts:184",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "download:cancel",
+          "handler": "src/main/ipcHandlers.ts:1141"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:165"
+      ]
+    },
+    {
+      "name": "browseMe3Installer",
+      "preload": "src/preload/index.ts:185",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:browse-installer",
+          "handler": "src/main/ipcHandlers.ts:1161"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:149"
+      ]
+    },
+    {
+      "name": "cleanupIncompleteDownloads",
+      "preload": "src/preload/index.ts:186",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "download:cleanup-incomplete",
+          "handler": "src/main/ipcHandlers.ts:1142"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:177"
+      ]
+    },
+    {
+      "name": "installMe3Installer",
+      "preload": "src/preload/index.ts:187",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:install-installer",
+          "handler": "src/main/ipcHandlers.ts:1169"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:133",
+        "src/renderer/src/pages/Me3Page.tsx:154"
+      ]
+    },
+    {
+      "name": "uninstallMe3Full",
+      "preload": "src/preload/index.ts:188",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "me3:uninstall-full",
+          "handler": "src/main/ipcHandlers.ts:1170"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:187"
+      ]
+    },
+    {
+      "name": "getEasyTierToolStatus",
+      "preload": "src/preload/index.ts:189",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier-tool:get-status",
+          "handler": "src/main/ipcHandlers.ts:1171"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:85"
+      ]
+    },
+    {
+      "name": "getEasyTierLatest",
+      "preload": "src/preload/index.ts:190",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier-tool:get-latest",
+          "handler": "src/main/ipcHandlers.ts:1172"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:107"
+      ]
+    },
+    {
+      "name": "downloadEasyTierTool",
+      "preload": "src/preload/index.ts:191",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "easytier-tool:download",
+          "handler": "src/main/ipcHandlers.ts:1173"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:371"
+      ]
+    },
+    {
+      "name": "getOnlineFixStatus",
+      "preload": "src/preload/index.ts:192",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "onlinefix:get-status",
+          "handler": "src/main/ipcHandlers.ts:1174"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:85",
+        "src/renderer/src/pages/Me3Page.tsx:116"
+      ]
+    },
+    {
+      "name": "downloadOnlineFix",
+      "preload": "src/preload/index.ts:193",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "onlinefix:download",
+          "handler": "src/main/ipcHandlers.ts:1175"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:326"
+      ]
+    },
+    {
+      "name": "fixVcredist",
+      "preload": "src/preload/index.ts:194",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "vcredist:fix",
+          "handler": "src/main/ipcHandlers.ts:1176"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:292"
+      ]
+    },
+    {
+      "name": "onDownloadProgress",
+      "preload": "src/preload/index.ts:195",
+      "transports": [
+        {
+          "kind": "on",
+          "channel": "download:progress",
+          "handler": null
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/Me3Page.tsx:201"
+      ]
+    },
+    {
+      "name": "searchRecord",
+      "preload": "src/preload/index.ts:201",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:search-record",
+          "handler": "src/main/ipcHandlers.ts:1179"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:327"
+      ]
+    },
+    {
+      "name": "convertSave",
+      "preload": "src/preload/index.ts:202",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:convert-save",
+          "handler": "src/main/ipcHandlers.ts:1184"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:269"
+      ]
+    },
+    {
+      "name": "checkSeamlessUpdate",
+      "preload": "src/preload/index.ts:203",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:check-seamless-update",
+          "handler": "src/main/ipcHandlers.ts:1188"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:282"
+      ]
+    },
+    {
+      "name": "downloadSeamlessUpdate",
+      "preload": "src/preload/index.ts:204",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:download-seamless-update",
+          "handler": "src/main/ipcHandlers.ts:1200"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:300"
+      ]
+    },
+    {
+      "name": "fixController",
+      "preload": "src/preload/index.ts:205",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:fix-controller",
+          "handler": "src/main/ipcHandlers.ts:1218"
+        }
+      ],
+      "renderer": []
+    },
+    {
+      "name": "listBackups",
+      "preload": "src/preload/index.ts:206",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:list-backups",
+          "handler": "src/main/ipcHandlers.ts:1228"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:167"
+      ]
+    },
+    {
+      "name": "restoreBackup",
+      "preload": "src/preload/index.ts:207",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:restore-backup",
+          "handler": "src/main/ipcHandlers.ts:1235"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:224"
+      ]
+    },
+    {
+      "name": "deleteBackup",
+      "preload": "src/preload/index.ts:208",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:delete-backup",
+          "handler": "src/main/ipcHandlers.ts:1248"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:238"
+      ]
+    },
+    {
+      "name": "browseBackupDir",
+      "preload": "src/preload/index.ts:209",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:browse-backup-dir",
+          "handler": "src/main/ipcHandlers.ts:1257"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:194"
+      ]
+    },
+    {
+      "name": "loadBackupConfig",
+      "preload": "src/preload/index.ts:210",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:load-backup-config",
+          "handler": "src/main/ipcHandlers.ts:1268"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:177"
+      ]
+    },
+    {
+      "name": "saveBackupConfig",
+      "preload": "src/preload/index.ts:211",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:save-backup-config",
+          "handler": "src/main/ipcHandlers.ts:1281"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:158"
+      ]
+    },
+    {
+      "name": "openGamepadFixGuide",
+      "preload": "src/preload/index.ts:212",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "misc:open-gamepad-guide",
+          "handler": "src/main/ipcHandlers.ts:1294"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:313"
+      ]
+    },
+    {
+      "name": "setLanguage",
+      "preload": "src/preload/index.ts:214",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "i18n:set-language",
+          "handler": "src/main/ipcHandlers.ts:1328"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/pages/MiscPage.tsx:362"
+      ]
+    },
+    {
+      "name": "getLanguage",
+      "preload": "src/preload/index.ts:215",
+      "transports": [
+        {
+          "kind": "invoke",
+          "channel": "i18n:get-language",
+          "handler": "src/main/ipcHandlers.ts:1329"
+        }
+      ],
+      "renderer": [
+        "src/renderer/src/App.tsx:26"
+      ]
+    },
+    {
+      "name": "clipboardWrite",
+      "preload": "src/preload/index.ts:217",
+      "transports": [],
+      "renderer": []
+    }
+  ]
+}

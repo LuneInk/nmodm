@@ -1,0 +1,50 @@
+{
+  "name": "nmodm-electron",
+  "version": "1.3.0-beta.2",
+  "main": "dist-electron/main/index.js",
+  "build": {
+    "appId": "com.nmodm.app",
+    "productName": "Nmodm",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "resources/zwnr.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Nmodm-${version}-x64-portable.${ext}",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "portable": {
+      "requestExecutionLevel": "admin"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "resources/**/*",
+      "!resources/bundled-onlinefix/**/*",
+      "!resources/mod-archive.cjs",
+      "!node_modules/7z-wasm/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bundled-onlinefix",
+        "to": "bundled-onlinefix"
+      },
+      {
+        "from": "resources/mod-archive.cjs",
+        "to": "mod-archive.cjs"
+      },
+      {
+        "from": "node_modules/7z-wasm",
+        "to": "mod-archive"
+      }
+    ]
+  }
+}

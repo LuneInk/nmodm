@@ -1,0 +1,14 @@
+{
+  "version": "2025-12-05",
+  "sourceSha256": "fcfb61a0238d41c061a2171a240530d347f3c50a806e480d6db3215500b0d78a",
+  "sha256": "05aed9f7120966f39db7fe9a8d9d3a4c0ce523b7a53fa8ce7756bba960d679b6",
+  "bytes": 31250021,
+  "files": {
+    "OnlineFix.ini": "23624c207a31595c9295078b0ebb2be58bf88ee190dcc2baee2ee7f300dba7e4",
+    "OnlineFix64.dll": "288dbdeee9cd144b60615b9e8cb705aa81e2778d319fcc65ded2da63e9a7f187",
+    "dlllist.txt": "fc0befb4aae4b7f0eeb1c398fccea03cc795590e09db6628974520091fcfc516",
+    "winmm.dll": "ba37009eef6c041bc6d0a271c13679fb9e14a005bd7e038cee596cd4064cf8b3",
+    "steam_api64.dll": "4df999c0c8cb12589f0864d52be5d4c775577aeb27fee28b49b188f9ba083eea",
+    "esl2.zip": "38f4c368704a57fa44b34ef11f0a6d9b229eeea8ca74a44ddcfdd0f58fedd60a"
+  }
+}

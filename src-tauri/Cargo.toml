@@ -1,0 +1,71 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/community",
+    "crates/diagnostics",
+    "crates/diagnostics/order",
+    "crates/engines",
+    "crates/rooms",
+    "crates/saves",
+    "crates/sharing",
+    "crates/tools",
+    "crates/vault",
+]
+
+[package]
+name = "nmodm"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Nmodm mod manager for ME3 and YAFSML"
+authors = ["Nmodm contributors"]
+default-run = "nmodm"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+nmodm-order = { path = "crates/diagnostics/order" }
+nmodm-diagnostics = { path = "crates/diagnostics" }
+nmodm-engines = { path = "crates/engines" }
+nmodm-vault = { path = "crates/vault" }
+nmodm-tools = { path = "crates/tools" }
+nmodm-saves = { path = "crates/saves" }
+nmodm-rooms = { path = "crates/rooms" }
+nmodm-community = { path = "crates/community" }
+nmodm-sharing = { path = "crates/sharing" }
+notify = { version = "8", default-features = false }
+open = "5"
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+base64 = "0.22"
+url = "2"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+semver = "1"
+rfd = "0.17"
+dirs = "7"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls", "system-proxy", "json"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+pathdiff = "0.2"
+walkdir = "2"
+tempfile = "3"
+anyhow = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+regex = "1"
+winreg = "0.56"
+windows = { version = "0.62", features = ["Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }
+windows-core = "0.62"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.dev]
+debug = 0
+[profile.release]
+opt-level = "s"
+codegen-units = 16
+strip = "debuginfo"

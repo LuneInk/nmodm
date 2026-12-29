@@ -1,0 +1,359 @@
+.desk-body,
+.desk-work {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+}
+.desk-work {
+  flex-direction: column;
+}
+.desk-game-mark {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  color: var(--game);
+  background: color-mix(in srgb, var(--game) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--game) 13%, transparent);
+}
+.desk-game-mark i {
+  position: absolute;
+  bottom: -1px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #808a99;
+  border: 2px solid var(--bg-elevated);
+}
+.desk-game-mark i[data-configured='true'] {
+  background: var(--success);
+}
+[data-game='nightreign'] {
+  --game: #90bcff;
+  --focus-y: 42%;
+  --focus-x: 38%;
+}
+[data-game='elden-ring'] {
+  --game: #e9c47a;
+  --focus-y: 46%;
+  --focus-x: 40%;
+}
+[data-game='sekiro'] {
+  --game: #fa9d85;
+  --focus-y: 32%;
+  --focus-x: 36%;
+}
+[data-game='ds3'] {
+  --game: #ed9b60;
+  --focus-y: 10%;
+  --focus-x: 57%;
+}
+[data-game='armoredcore6'] {
+  --game: #7ad6d3;
+  --focus-y: 16%;
+  --focus-x: 35%;
+}
+.desk-game-mark:has(.cover-thumbnail) {
+  width: 70px;
+  height: 36px;
+  border-radius: 6px;
+}
+.game-record .desk-game-mark:has(.cover-thumbnail) {
+  width: clamp(72px, 8vw, 102px);
+  height: 46px;
+}
+.cover-thumbnail {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.cover-thumbnail img {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--thumb-x, 50%) var(--focus-y, 50%);
+  transition: opacity var(--motion-normal) ease;
+}
+/* Keep key focal points centered when wide Steam banners are cropped for dropdown thumbnails. */
+[data-game='ds3'] .cover-thumbnail {
+  --thumb-x: 68%;
+}
+[data-game='nightreign'] .cover-thumbnail {
+  --thumb-x: 50%;
+}
+.cover-thumbnail img[data-loaded] {
+  opacity: 1;
+}
+.cover-thumbnail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+.desk-main {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  position: relative;
+}
+.desk-main .app-page {
+  height: 100%;
+  padding: var(--page-y) var(--page-x);
+  max-width: 1600px;
+  margin: 0 auto;
+  animation: page-in var(--motion-panel) var(--ease-standard);
+}
+.desk-main .page-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.desk-main .page-fit {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.runtime-console {
+  background: var(--bg-chrome);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.runtime-console .console-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--status-height);
+  font-size: 13px;
+  color: var(--text-secondary);
+  width: 100%;
+  padding: 0 21px;
+}
+.console-status:hover {
+  background: var(--hover);
+}
+.console-status:focus-visible {
+  outline-offset: -3px;
+}
+.console-sep {
+  height: 13px;
+  width: 1px;
+  background: var(--border-default);
+  margin: 0 4px;
+}
+.runtime-console-body {
+  transition: none;
+}
+.runtime-console[data-expanded='true'] {
+  box-shadow: 0 -8px 28px #0002;
+}
+.runtime-console[data-expanded='true'] .runtime-console-body {
+  animation: panel-enter var(--motion-panel) var(--ease-standard);
+}
+.runtime-console-body[data-resizing='true'] {
+  animation: none !important;
+}
+.runtime-console-body > div {
+  overflow-y: auto;
+}
+.runtime-console-body [tabindex='0'] {
+  min-height: 58px;
+}
+.cover-preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 192 / 62;
+  margin-bottom: 15px;
+  background: var(--bg-base);
+  border-radius: 9px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+}
+.settings-block .cover-preview {
+  margin-bottom: 0;
+}
+.cover-visual img,
+.cover-preview > .cover-visual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-dialog p[role='status'] {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.game-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.ui-select.desk-profile-picker {
+  max-width: min(275px, 32vw);
+  gap: 8px;
+}
+.settings-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.settings-block {
+  padding: 21px;
+  gap: 15px;
+}
+.settings-block .ui-option-line {
+  min-height: 32px;
+  gap: 20px;
+}
+.settings-block > .ui-option-line + .ui-option-line {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+}
+.settings-block input {
+  text-overflow: ellipsis;
+}
+@media (max-width: 980px) {
+  .settings-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.runtime-console .ui-input.log-filter {
+  width: clamp(100px, 15vw, 184px);
+  height: 29px;
+  min-height: 29px;
+  font-size: 12px;
+}
+.runtime-console .ui-button[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .runtime-console .ui-button.small {
+    padding-inline: 7px;
+  }
+  .runtime-console .ui-input.log-filter {
+    width: 116px;
+  }
+}
+
+.desk-work {
+  position: relative;
+}
+.console-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: rgba(15, 19, 28, 0.44);
+  animation: fade-in-ui var(--motion-fast) var(--ease-standard);
+}
+.runtime-console[data-overlay='true'] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  box-shadow: 0 -8px 32px #0006;
+}
+.desk-work:has(.console-backdrop) > .desk-main {
+  margin-bottom: var(--status-height);
+}
+.console-status > span[role='status'] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.console-output {
+  min-height: 70px;
+}
+.console-content > p {
+  flex: none;
+  overflow-wrap: anywhere;
+}
+.runtime-console[data-overlay='true'] .console-content {
+  gap: 5px;
+}
+.runtime-console[data-overlay='true'] .console-content > .flex {
+  gap: 5px;
+}
+
+.help-step {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  margin: -4px -8px;
+  padding: 8px;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  transition: background-color 0.12s;
+}
+.help-step:hover,
+.help-step:focus-visible {
+  background: var(--active);
+}
+.help-step svg {
+  flex: none;
+}
+.help-step > span {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.help-step strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.help-answer summary {
+  cursor: pointer;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.help-answer p {
+  padding-top: 8px;
+  line-height: 1.65;
+}
+.help-answer + .help-answer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+}
+.native-drop-overlay {
+  position: fixed;
+  z-index: 80;
+  inset: 48px 12px 12px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  border-radius: 16px;
+  border: 2px dashed var(--accent);
+  color: var(--text-primary);
+  background: rgb(37 42 52 / 88%);
+  backdrop-filter: blur(7px);
+  pointer-events: none;
+}
+.native-drop-overlay strong {
+  font-size: 21px;
+}
+.native-drop-overlay svg {
+  color: var(--accent);
+}
+.native-drop-overlay span {
+  color: var(--text-secondary);
+  font-size: 14px;
+}

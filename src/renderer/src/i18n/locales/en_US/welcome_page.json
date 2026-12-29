@@ -1,0 +1,27 @@
+{
+  "cleanup_btn": "Clean up",
+  "workbench": {
+    "title": "Your ME3 mod workspace",
+    "description": "Manage mods, native DLLs, and launch presets in one place. Organize your load configuration and keep every launch under control.",
+    "manage_mods": "Manage mods",
+    "launch_presets": "Presets & launch",
+    "current_setup": "CURRENT SETUP",
+    "path_configured": "Game path configured",
+    "path_missing": "Set up your game",
+    "path_hint": "Choose your game path, then prepare ME3 and the mods you want to enable.",
+    "configure": "Game configuration",
+    "configure_desc": "Set your game path and check the environment needed to launch.",
+    "tools": "Prepare tools",
+    "tools_desc": "Install or manage ME3 and add supporting tools when needed.",
+    "mods": "Organize mods",
+    "mods_desc": "Scan mods and DLLs, adjust enabled items and load rules, and check file conflicts.",
+    "workflow": "From setup to launch",
+    "utilities": "Utilities",
+    "utilities_desc": "Use networking and save tools when needed, or clean up remaining processes after a launch issue.",
+    "network": "Virtual network",
+    "save_tools": "Saves & utilities",
+    "compatibility": "GAME COMPATIBILITY",
+    "compatibility_desc": "Elden Ring supports Mod/DLL management and ME3 launching. Save, Nighter and dedicated co-op tools remain specific to Nightreign.",
+    "repository": "Project repository"
+  }
+}

@@ -1,0 +1,333 @@
+.diag {
+  container: diagnostics / inline-size;
+  min-width: 0;
+}
+.diag .ui-heading {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.diag .ui-segments {
+  flex-wrap: wrap;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+.diag .ui-segments button {
+  min-height: 30px;
+}
+.diag-profile {
+  max-width: 22ch;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.diag [hidden] {
+  display: none !important;
+}
+.diag .ui-notice {
+  min-width: 0;
+}
+.diag > .ui-notice {
+  margin-bottom: 12px;
+}
+.diag h2,
+.diag h3,
+.diag p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.diag h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.diag h2 > svg,
+.diag-flow > svg {
+  color: var(--accent);
+}
+.diag h3,
+.diag small {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.diag p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.diag .diag-muted {
+  color: var(--text-tertiary);
+  opacity: 0.88;
+}
+.diag-stack,
+.diag-section {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 11px;
+}
+.diag-section {
+  border-top: 1px solid var(--border-default);
+  padding: 16px 3px;
+}
+.diag-row,
+.diag-summary,
+.diag-metrics,
+.diag-metrics span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 10px;
+}
+.diag-row {
+  justify-content: space-between;
+}
+.diag-summary {
+  padding: 14px 16px;
+  color: var(--tone);
+  background: var(--tone-bg);
+  border-left: 3px solid var(--tone);
+  border-radius: 0;
+}
+.diag-summary h2 {
+  color: inherit;
+  margin-bottom: 3px;
+}
+.diag-summary > div:first-of-type {
+  flex: 1 1 180px;
+}
+.diag-metrics {
+  padding: 1px 3px;
+  gap: 9px 22px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.diag-metrics span {
+  gap: 6px;
+}
+.diag-details > summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  width: fit-content;
+  max-width: 100%;
+}
+.diag-digest,
+.diag-groups > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 22%) 1fr;
+  gap: 12px;
+  min-width: 0;
+  align-items: center;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border-subtle);
+  padding: 9px 0;
+}
+.diag-details[open] .diag-digest:first-of-type {
+  margin-top: 8px;
+}
+.diag-digest span,
+.diag-groups span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.diag-digest code,
+.diag textarea {
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: var(--text-secondary);
+  user-select: text;
+}
+.diag textarea.ui-input {
+  height: auto;
+  min-height: 70px;
+  max-height: 26vh;
+  resize: vertical;
+}
+.diag-diffs > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.diag-diffs > div > span:not(.ui-badge) {
+  min-width: 0;
+  flex: 1 1 120px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.diag-graph {
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr);
+  gap: 13px;
+}
+.diag-filter {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+}
+.diag-filter > label {
+  display: flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  position: relative;
+}
+.diag-filter > label > svg {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+}
+.diag-filter input.ui-input {
+  padding-left: 32px;
+}
+.diag-vertices,
+.diag-peers,
+.diag-current {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.diag-vertices {
+  overflow-y: auto;
+  max-height: max(152px, 37vh);
+  padding: 3px;
+}
+.diag-node {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 9px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--bg-elevated);
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast);
+}
+.diag-vertices .diag-node {
+  background: transparent;
+  border-color: transparent;
+  flex-shrink: 0;
+}
+.diag-node.optional {
+  border-style: dashed;
+}
+.diag-node > span:first-of-type {
+  flex: 1 1 46%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.diag .diag-node[aria-pressed='true'],
+.diag .diag-node[aria-current='true'] {
+  color: var(--accent);
+  background: var(--active);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.diag button.diag-node:hover {
+  background: var(--hover);
+  border-color: var(--border-default);
+}
+.diag-flow {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 174px;
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-base);
+  background-image: radial-gradient(var(--border-subtle) 0.7px, transparent 0.9px);
+  background-size: 14px 14px;
+}
+.diag-flow > svg {
+  margin-top: 21px;
+}
+.diag-peers p {
+  opacity: 0.78;
+  padding-block: 8px;
+}
+.diag-groups > div > div {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.diag-groups > div > div > span {
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+  background: var(--bg-elevated);
+}
+@container diagnostics (max-width: 780px) {
+  .diag-flow {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: stretch;
+    padding: 12px;
+  }
+  .diag-flow > svg {
+    justify-self: center;
+    transform: rotate(90deg);
+    margin: 0;
+  }
+}
+@container diagnostics (max-width: 510px) {
+  .diag .ui-heading > .ui-actions {
+    margin-left: 0;
+  }
+  .diag .ui-segments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .diag .ui-segments button {
+    white-space: normal;
+    height: auto;
+  }
+  .diag .ui-notice {
+    flex-wrap: wrap;
+  }
+  .diag .ui-notice > span {
+    flex: 1 1 72%;
+  }
+  .diag-section {
+    padding: 12px;
+  }
+  .diag-graph,
+  .diag-digest,
+  .diag-groups > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .diag-vertices {
+    max-height: 125px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diag .diag-node {
+    transition: none;
+  }
+}

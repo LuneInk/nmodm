@@ -1,0 +1,62 @@
+Nmodm 2.0.0 · Windows x64
+
+请将整个 ZIP 解压到本机可写的新目录，保留 resources 和 notices 文件夹，
+再用普通权限运行 Nmodm.exe。系统需要 Microsoft Edge WebView2 运行时。
+内置 ME3 0.14.0 和 YAFSML 0.11.0。本版未签名，请核对同版本 SHA-256。
+
+升级前请先退出旧版和游戏。完整备份便携目录、外部 Mod 和存档。迁移快照
+只包含部分配置。请用副本迁移，并检查旧方案中的绝对路径。遇到恢复冲突时，
+请暂停写入，保留 .nmodm 目录和 Mod 版本库。
+
+在左上角选择游戏，在「游戏选项」中核对程序路径。通过「Mod 管理」中的
+「安装 Mod」预览并安装文件，再按需启用和排序。启动前请先备份存档、
+确认离线模式并查看底栏「预检」。请只启用来源可信的 DLL。
+本版未逐款验证真实游戏内加载、存档恢复和双机联机。
+
+默认可联网获取 Steam 封面，可在设置中关闭。主动查询战绩会将检索内容
+发送到第三方战绩服务。修改网络设置或启动安装程序需要另行确认。
+网络设置会影响其他应用，请保留备份并在原电脑和 Windows 账号下还原。
+
+Extract the entire ZIP into a new writable local folder. Keep resources
+and notices beside Nmodm.exe. Run it as a standard user. Microsoft Edge
+WebView2 Runtime is required. ME3 0.14.0 and YAFSML 0.11.0 are included.
+This build is unsigned. Check the ZIP against the supplied SHA-256 file.
+
+Exit the previous version and the game before upgrading. Back up the
+portable folder, external mods and saves separately. Only selected settings
+are included in the migration snapshot. Migrate a copy and review absolute
+paths in older profiles. If recovery reports a conflict, stop making changes
+and keep the .nmodm directory and mod version history.
+
+Select a game in the upper left and check its executable in game options.
+Preview and install local files in the Mods workspace, then enable and order
+them. Back up saves, confirm offline mode and run preflight before launching.
+Only enable DLLs you trust. In-game loading, save restoration and multiplayer
+have not been verified across all supported games.
+
+Online Steam artwork can be disabled in Settings. Player searches send
+your query to a third-party service. Network changes and installation
+require separate confirmation. Network changes may affect other apps.
+Keep the backup and restore it on the same PC and Windows account.
+
+Third-party components / 第三方组件
+
+Mod Engine 3 v0.14.0
+https://github.com/garyttierney/me3/releases/tag/v0.14.0
+The release contains the original loader binaries and their license files.
+See resources/engines/me3/LICENSE-MIT and LICENSE-APACHE.
+
+YAFSML v0.11.0
+https://github.com/soarqin/YAFSML/releases/tag/v0.11.0
+See resources/engines/yafsml/LICENSE and THIRD_PARTY_NOTICES.md.
+
+rar-reader v0.1.0
+See notices/rar-reader-LICENSE.txt and notices/rar-reader-NOTICE.txt.
+
+The additional component index and license texts are in
+notices/THIRD-PARTY-LICENSES.txt. Applicable licenses and attribution
+remain with their respective components. Runtime dependencies supplied by
+Windows and tools downloaded later are governed by their own terms.
+
+Nmodm is an independent project. Game names and trademarks belong to
+their respective owners.

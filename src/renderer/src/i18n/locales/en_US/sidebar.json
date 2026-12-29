@@ -1,0 +1,51 @@
+{
+  "app_name": "Nmodm",
+  "app_subtitle": "Mod Tool",
+  "version": "v3.1.1",
+  "nav_welcome": "Home",
+  "nav_quicklaunch": "Quick presets",
+  "nav_config": "Game settings",
+  "nav_me3": "Shared tools",
+  "nav_mods": "Mod Manager",
+  "nav_profiles": "Profiles",
+  "nav_lan": "Co-op setup",
+  "nav_vlan": "EasyTier",
+  "nav_misc": "Saves & records",
+  "game_status": "Game configured",
+  "no_game": "Game path not configured",
+  "cleaning": "Cleaning processes...",
+  "menu": {
+    "welcome": "🏠 Home",
+    "home": "🚀 Quick",
+    "config": "⚙️ Basic",
+    "me3": "📥 Tool",
+    "mods": "🔧 Mod",
+    "lan_gaming": "🌐 LAN",
+    "virtual_lan": "🌍 Virtual",
+    "misc": "📦 Misc"
+  },
+  "menu_text": {
+    "welcome": "Home",
+    "home": "Quick",
+    "config": "Basic",
+    "me3": "Tool",
+    "mods": "Mod",
+    "lan_gaming": "LAN",
+    "virtual_lan": "Virtual",
+    "misc": "Misc"
+  },
+  "language_switcher": {
+    "title": "Language",
+    "tooltip": "Switch interface language"
+  },
+  "group_play": "PLAY & MODS",
+  "group_network": "NETWORK",
+  "group_manage": "MANAGEMENT",
+  "navigation": "Main navigation",
+  "collapse": "Collapse sidebar",
+  "expand": "Expand sidebar",
+  "group_game_tools": "NIGHTREIGN tools",
+  "group_shared": "General",
+  "esl_hint": "Configure seamless co-op and player details",
+  "onlinefix_hint": "Check, apply or repair OnlineFix files in the game folder"
+}

@@ -1,0 +1,128 @@
+{
+  "harness": "actual handlers; stubbed Electron/process/network; real temporary fs",
+  "results": [
+    {
+      "id": "CFG-01-read-python-path",
+      "observed": true
+    },
+    {
+      "id": "CFG-02-empty-config",
+      "observed": ""
+    },
+    {
+      "id": "CFG-03-save-missing-path",
+      "observed": {
+        "success": true
+      }
+    },
+    {
+      "id": "CFG-04-save-wrong-exe",
+      "observed": {
+        "success": true
+      }
+    },
+    {
+      "id": "CFG-05-save-directory",
+      "observed": {
+        "success": true
+      }
+    },
+    {
+      "id": "CFG-05-directory-valid",
+      "observed": true
+    },
+    {
+      "id": "CFG-06-written-bytes",
+      "observed": true
+    },
+    {
+      "id": "CFG-06-reregister-read",
+      "observed": true
+    },
+    {
+      "id": "CFG-07-trim-input",
+      "observed": false
+    },
+    {
+      "id": "CFG-08-complete-python-onlinefix",
+      "observed": false
+    },
+    {
+      "id": "CFG-08-missing-dlllist-onlinefix",
+      "observed": true
+    },
+    {
+      "id": "CFG-09-dll-replace",
+      "observed": {
+        "result": {
+          "success": true,
+          "message": "steam_api64.dll 已恢复"
+        },
+        "backupExists": false,
+        "content": "replacement"
+      }
+    },
+    {
+      "id": "CFG-10-language-save",
+      "observed": {
+        "success": true
+      }
+    },
+    {
+      "id": "CFG-10-language-reregister-read",
+      "observed": {
+        "language": "zh_CN"
+      }
+    },
+    {
+      "id": "CFG-10-language-file-exists",
+      "observed": false
+    },
+    {
+      "id": "DATA-01-python-launch-params",
+      "observed": {
+        "params": [
+          "--skip-steam-init",
+          "--online"
+        ]
+      }
+    },
+    {
+      "id": "DATA-02-python-presets",
+      "observed": {
+        "success": true,
+        "presets": []
+      }
+    },
+    {
+      "id": "DATA-03-python-easytier",
+      "observed": {
+        "config": {}
+      }
+    },
+    {
+      "id": "DATA-04-python-backup-settings",
+      "observed": {
+        "success": true,
+        "config": {
+          "backupPath": "",
+          "autoBackupEnabled": false,
+          "keepCount": 5
+        }
+      }
+    },
+    {
+      "id": "DATA-05-python-current-mod-config",
+      "observed": false
+    },
+    {
+      "id": "DATA-06-external-registry-read",
+      "observed": true
+    },
+    {
+      "id": "DATA-07-nighter-read",
+      "observed": true
+    }
+  ],
+  "blockedProcessCalls": 3
+}
